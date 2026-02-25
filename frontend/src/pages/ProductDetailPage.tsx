@@ -1,16 +1,16 @@
-import { useState } from 'react';
 import { useParams, useNavigate } from '@tanstack/react-router';
 import {
-  ShoppingCart, ArrowLeft, CheckCircle, XCircle,
-  Truck, CreditCard, Shield, Loader2, Package
+  ArrowLeft, CheckCircle, XCircle,
+  Truck, Shield, Package
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Separator } from '@/components/ui/separator';
 import { useGetProduct } from '../hooks/useQueries';
-import { useCart } from '../hooks/useCart';
-import { toast } from 'sonner';
+import { SiWhatsapp } from 'react-icons/si';
+
+const WHATSAPP_NUMBER = '971552535847';
 
 function parseSpecifications(specs: string): { key: string; value: string }[] {
   if (!specs) return [];
@@ -26,24 +26,16 @@ function parseSpecifications(specs: string): { key: string; value: string }[] {
 export default function ProductDetailPage() {
   const { id } = useParams({ strict: false }) as { id: string };
   const navigate = useNavigate();
-  const { addToCart } = useCart();
-  const [adding, setAdding] = useState(false);
-  const [quantity, setQuantity] = useState(1);
 
   const productId = id ? BigInt(id) : null;
   const { data: product, isLoading, error } = useGetProduct(productId);
 
-  const handleAddToCart = async () => {
-    if (!product || !product.inStock) return;
-    setAdding(true);
-    try {
-      await addToCart(product.id, BigInt(quantity));
-      toast.success(`${product.name} added to cart!`);
-    } catch {
-      toast.error('Failed to add to cart. Please try again.');
-    } finally {
-      setAdding(false);
-    }
+  const handleWhatsApp = () => {
+    if (!product) return;
+    const message = encodeURIComponent(
+      `Hi, I'm interested in buying:\n*${product.name}*\nModel: ${product.modelNumber}\nPrice: AED ${product.price.toLocaleString()}\nPlease confirm availability.`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
   };
 
   if (isLoading) {
@@ -77,6 +69,7 @@ export default function ProductDetailPage() {
   const specs = parseSpecifications(product.specifications);
   const imgSrc = product.imageUrl || '/assets/generated/product-placeholder.dim_600x600.png';
   const savings = product.discount > 0 ? product.originalPrice - product.price : 0;
+  const hasOffer = !!product.offerBadge;
 
   return (
     <div className="bg-background min-h-screen">
@@ -130,18 +123,44 @@ export default function ProductDetailPage() {
           {/* Product Info */}
           <div className="space-y-6">
             <div>
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <Badge variant="secondary" className="text-xs uppercase tracking-wide">
                   {product.brand}
                 </Badge>
                 <Badge variant="secondary" className="text-xs">
                   {product.category}
                 </Badge>
+                {product.modelNumber && (
+                  <Badge variant="outline" className="text-xs font-mono">
+                    {product.modelNumber}
+                  </Badge>
+                )}
               </div>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-tight">
                 {product.name}
               </h1>
             </div>
+
+            {/* Ramadan Offer Badges */}
+            {hasOffer && (
+              <div className="flex flex-col gap-2 p-3 bg-amber-50 border border-amber-300 rounded-lg">
+                <span className="text-sm font-bold text-amber-800">
+                  {product.offerBadge}
+                </span>
+                {product.subBadges && product.subBadges.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {product.subBadges.map((sub, i) => (
+                      <span
+                        key={i}
+                        className="inline-flex items-center bg-white border border-amber-200 text-amber-700 text-xs font-medium px-2 py-1 rounded-sm"
+                      >
+                        {sub}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Price */}
             <div className="space-y-1">
@@ -185,46 +204,18 @@ export default function ProductDetailPage() {
               <p className="text-muted-foreground text-sm leading-relaxed">{product.description}</p>
             </div>
 
-            {/* Quantity + Add to Cart */}
-            {product.inStock && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-foreground">Quantity:</span>
-                  <div className="flex items-center border border-border rounded-sm">
-                    <button
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      −
-                    </button>
-                    <span className="w-10 text-center text-sm font-medium">{quantity}</span>
-                    <button
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="w-8 h-8 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
+            {/* WhatsApp Order Button */}
+            <Button
+              onClick={handleWhatsApp}
+              disabled={!product.inStock}
+              className="w-full h-12 text-base font-semibold rounded-sm text-white border-0"
+              style={{ backgroundColor: '#25D366' }}
+            >
+              <SiWhatsapp className="w-5 h-5 mr-2" />
+              {product.inStock ? 'Order on WhatsApp' : 'Out of Stock'}
+            </Button>
 
-                <Button
-                  onClick={handleAddToCart}
-                  disabled={adding}
-                  className="w-full bg-uae-green hover:bg-uae-green-dark text-white h-12 text-base font-semibold rounded-sm shadow-green-glow"
-                >
-                  {adding ? (
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                  ) : (
-                    <>
-                      <ShoppingCart className="w-5 h-5 mr-2" />
-                      Add to Cart
-                    </>
-                  )}
-                </Button>
-              </div>
-            )}
-
-            {/* Badges */}
+            {/* Trust Badges */}
             <div className="grid grid-cols-3 gap-3">
               <div className="flex flex-col items-center gap-1 p-3 bg-muted/50 rounded-lg text-center">
                 <Package className="w-5 h-5 text-uae-green" />
@@ -232,7 +223,7 @@ export default function ProductDetailPage() {
               </div>
               <div className="flex flex-col items-center gap-1 p-3 bg-muted/50 rounded-lg text-center">
                 <Truck className="w-5 h-5 text-uae-green" />
-                <span className="text-xs text-muted-foreground font-medium">Fast UAE Delivery</span>
+                <span className="text-xs text-muted-foreground font-medium">Fast Delivery</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-3 bg-muted/50 rounded-lg text-center">
                 <Shield className="w-5 h-5 text-uae-green" />
@@ -245,19 +236,22 @@ export default function ProductDetailPage() {
         {/* Specifications */}
         {specs.length > 0 && (
           <div className="mt-12">
-            <h2 className="font-display text-2xl font-bold text-foreground mb-6">Specifications</h2>
-            <div className="border border-border rounded-lg overflow-hidden">
+            <Separator className="mb-8" />
+            <h2 className="font-display text-xl font-bold text-foreground mb-6">Specifications</h2>
+            <div className="bg-card border border-border rounded-lg overflow-hidden">
               <table className="w-full text-sm">
                 <tbody>
-                  {specs.map((spec, i) => (
+                  {specs.map((spec, index) => (
                     <tr
-                      key={i}
-                      className={i % 2 === 0 ? 'bg-muted/30' : 'bg-background'}
+                      key={index}
+                      className={index % 2 === 0 ? 'bg-muted/30' : 'bg-card'}
                     >
-                      <td className="px-6 py-3 font-medium text-foreground w-1/3 border-r border-border">
+                      <td className="px-4 py-3 font-medium text-foreground w-1/3 border-r border-border">
                         {spec.key}
                       </td>
-                      <td className="px-6 py-3 text-muted-foreground">{spec.value}</td>
+                      <td className="px-4 py-3 text-muted-foreground">
+                        {spec.value}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

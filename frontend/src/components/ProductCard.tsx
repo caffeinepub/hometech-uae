@@ -1,36 +1,27 @@
-import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ShoppingCart, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Product } from '../backend';
-import { useCart } from '../hooks/useCart';
-import { toast } from 'sonner';
+import { SiWhatsapp } from 'react-icons/si';
+
+const WHATSAPP_NUMBER = '971552535847';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
-  const [adding, setAdding] = useState(false);
-
-  const handleAddToCart = async (e: React.MouseEvent) => {
+  const handleWhatsApp = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!product.inStock) return;
-    setAdding(true);
-    try {
-      await addToCart(product.id, BigInt(1));
-      toast.success(`${product.name} added to cart!`);
-    } catch {
-      toast.error('Failed to add to cart. Please try again.');
-    } finally {
-      setAdding(false);
-    }
+    const message = encodeURIComponent(
+      `Hi, I'm interested in buying:\n*${product.name}*\nPrice: AED ${product.price.toLocaleString()}\nPlease confirm availability.`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
   };
 
   const imgSrc = product.imageUrl || '/assets/generated/product-placeholder.dim_600x600.png';
+  const hasOffer = !!product.offerBadge;
 
   return (
     <Link to="/product/$id" params={{ id: product.id.toString() }}>
@@ -61,6 +52,27 @@ export default function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
 
+        {/* Ramadan Offer Badge */}
+        {hasOffer && (
+          <div className="px-3 pt-3 pb-0 flex flex-col gap-1">
+            <span className="inline-flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-800 text-xs font-semibold px-2 py-1 rounded-sm w-fit">
+              {product.offerBadge}
+            </span>
+            {product.subBadges && product.subBadges.length > 0 && (
+              <div className="flex flex-wrap gap-1">
+                {product.subBadges.map((sub, i) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center bg-amber-50/60 border border-amber-200 text-amber-700 text-xs px-2 py-0.5 rounded-sm"
+                  >
+                    {sub}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Content */}
         <div className="p-4 flex flex-col flex-1">
           <p className="text-xs text-muted-foreground mb-1 uppercase tracking-wide">{product.brand}</p>
@@ -81,19 +93,13 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <Button
-            onClick={handleAddToCart}
-            disabled={!product.inStock || adding}
-            className="w-full bg-uae-green hover:bg-uae-green-dark text-white border-0 text-sm h-9"
+            onClick={handleWhatsApp}
+            disabled={!product.inStock}
+            className="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white border-0 text-sm h-9"
             size="sm"
           >
-            {adding ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <>
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                {product.inStock ? 'Add to Cart' : 'Out of Stock'}
-              </>
-            )}
+            <SiWhatsapp className="w-4 h-4 mr-2" />
+            {product.inStock ? 'Order on WhatsApp' : 'Out of Stock'}
           </Button>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Zap, Phone, Mail, MapPin, Heart, User } from 'lucide-react';
+import { Zap, Phone, Mail, MapPin, Heart, User, Truck, Lock, XCircle, MessageCircle } from 'lucide-react';
 import { SiInstagram, SiFacebook, SiX } from 'react-icons/si';
 
 export default function Footer() {
@@ -16,9 +16,9 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-4 lg:col-span-1">
             <div className="flex items-center gap-2">
               <div className="flex items-center justify-center w-8 h-8 bg-uae-green rounded-sm">
                 <Zap className="w-5 h-5 text-white" />
@@ -115,6 +115,27 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Shipping & Payment */}
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">
+              Shipping & Payment
+            </h3>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3">
+                <Truck className="w-4 h-4 text-uae-green mt-0.5 shrink-0" />
+                <span className="text-white/60 text-sm">Free Delivery in Al Ain</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Lock className="w-4 h-4 text-uae-green mt-0.5 shrink-0" />
+                <span className="text-white/60 text-sm">Online Payment Only<br />(Full Advance Required)</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <XCircle className="w-4 h-4 text-uae-red mt-0.5 shrink-0" />
+                <span className="text-white/60 text-sm">No Cash on Delivery</span>
+              </li>
+            </ul>
+          </div>
+
           {/* Contact */}
           <div className="space-y-4">
             <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">
@@ -126,21 +147,24 @@ export default function Footer() {
                 <span className="text-white/60 text-sm">Muhammad Ali</span>
               </li>
               <li className="flex items-start gap-3">
+                <MessageCircle className="w-4 h-4 text-[#25D366] mt-0.5 shrink-0" />
+                <a
+                  href="https://wa.me/971552535847"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/60 text-sm hover:text-[#25D366] transition-colors duration-200"
+                >
+                  +971 55 253 5847
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-uae-green mt-0.5 shrink-0" />
-                <div className="flex flex-col gap-0.5">
-                  <a
-                    href="tel:+971552535847"
-                    className="text-white/60 text-sm hover:text-uae-green transition-colors duration-200"
-                  >
-                    +971 55 253 5847
-                  </a>
-                  <a
-                    href="tel:+971552535847"
-                    className="text-white/60 text-sm hover:text-uae-green transition-colors duration-200"
-                  >
-                    00971 55 253 5847
-                  </a>
-                </div>
+                <a
+                  href="tel:+971552535847"
+                  className="text-white/60 text-sm hover:text-uae-green transition-colors duration-200"
+                >
+                  +971 55 253 5847
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-uae-green mt-0.5 shrink-0" />

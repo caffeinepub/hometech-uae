@@ -3,14 +3,19 @@ import List "mo:core/List";
 import Array "mo:core/Array";
 import Principal "mo:core/Principal";
 import Text "mo:core/Text";
-import Runtime "mo:core/Runtime";
-import Char "mo:core/Char";
 import Iter "mo:core/Iter";
+import Runtime "mo:core/Runtime";
+import Migration "migration";
+import Char "mo:core/Char";
+import MixinStorage "blob-storage/Mixin";
 
+// Add migration with-clause for seamless upgrades and corrections
+(with migration = Migration.run)
 actor {
   type Product = {
     id : Nat;
     name : Text;
+    modelNumber : Text;
     category : Text;
     brand : Text;
     price : Float;
@@ -20,6 +25,8 @@ actor {
     specifications : Text;
     imageUrl : Text;
     inStock : Bool;
+    offerBadge : ?Text;
+    subBadges : [Text];
   };
 
   type CartItem = {
@@ -41,9 +48,19 @@ actor {
   let cartStore = Map.empty<Principal, List.List<CartItem>>();
   let contactStore = List.empty<ContactForm>();
 
+  include MixinStorage();
+
+  public shared ({ caller }) func clearProducts() : async () {
+    productStore.clear();
+    nextProductId := 0;
+  };
+
   public shared ({ caller }) func addProduct(product : Product) : async () {
     let productWithId : Product = { product with id = nextProductId };
-    productStore.add(nextProductId, productWithId);
+    productStore.add(
+      nextProductId,
+      productWithId,
+    );
     nextProductId += 1;
   };
 

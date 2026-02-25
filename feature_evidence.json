@@ -2,41 +2,21 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-implement-a-functional-cart-drawer-or-modal-that-opens-when-the-user-clicks-the-cart-icon-in-the-navbar-the-cart-must-display-all-items-added-by-the-user-name-quantity-price-allow-item-removal-show-a-subtotal-and-include-a-checkout-or-close-action",
-      "featureTitle": "Implement a functional cart drawer or modal that opens when the user clicks the cart icon in the Navbar. The cart must display all items added by the user (name, quantity, price), allow item removal, show a subtotal, and include a checkout or close action.",
+      "featureId": "feature-update-the-frontend-seed-data-in-usequeries-ts-to-include-both-new-products-electric-milk-frother-aed-99-ramadan-aed-129-normal-and-electric-kehwa-warmer-mug-aed-149-ramadan-aed-199-normal-so-they-appear-on-the-shop-page-and-homepage-featured-listings-alongside-existing-products-ensure-each-product-card-shows-the-ramadan-offer-price-original-price-with-strikethrough-a-ramadan-2026-badge-and-the-whatsapp-order-button",
+      "featureTitle": "Update the frontend seed data in useQueries.ts to include both new products — Electric Milk Frother (AED 99 Ramadan / AED 129 normal) and Electric Kehwa Warmer Mug (AED 149 Ramadan / AED 199 normal) — so they appear on the Shop page and HomePage featured listings alongside existing products. Ensure each product card shows the Ramadan offer price, original price with strikethrough, a Ramadan 2026 badge, and the WhatsApp order button.",
       "files": [
-        "frontend/src/components/CartDrawer.tsx",
-        "frontend/src/components/Navbar.tsx",
-        "frontend/src/hooks/useCart.ts"
+        "frontend/src/hooks/useQueries.ts"
       ],
       "components": [
         "core-infrastructure@1.0.2",
         "shadcn-ui@1.0.0",
         "build-template-react@1.0.0",
         "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
       ],
       "testIds": [
-        "REQ-1"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-connect-the-cart-drawer-modal-to-the-existing-cartcontext-usecart-hook-so-that-the-item-count-badge-in-the-navbar-and-the-cart-panel-always-reflect-the-same-live-data-from-the-backend",
-      "featureTitle": "Connect the cart drawer/modal to the existing CartContext (useCart hook) so that the item count badge in the Navbar and the cart panel always reflect the same live data from the backend.",
-      "files": [
-        "frontend/src/components/CartDrawer.tsx",
-        "frontend/src/hooks/useCart.ts"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-2"
+        "REQ-3"
       ],
       "confidence": "high"
     }

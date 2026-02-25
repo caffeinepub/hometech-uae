@@ -1,53 +1,68 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-25T00:35:13.848Z",
+  "generatedAt": "2026-02-25T14:36:09.122Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 2,
-    "implemented": 2,
+    "total": 4,
+    "implemented": 1,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Implement a functional cart drawer or modal that opens when the user clicks the cart icon in the Navbar. The cart must display all items added by the user (name, quantity, price), allow item removal, show a subtotal, and include a checkout or close action.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/CartDrawer.tsx",
-          "frontend/src/hooks/useCart.ts",
-          "frontend/src/components/Navbar.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/CartDrawer.tsx",
-          "frontend/src/hooks/useCart.ts",
-          "frontend/src/components/Navbar.tsx"
-        ]
+        "summary": "Add a new product to the backend catalog: 'Electric Coffee Beater / Milk Frother'. Set the normal price to AED 129, Ramadan 2026 offer price to AED 99, category to 'Kitchen Appliances', brands to ['Philips', 'Geepas', 'Braun'], description highlighting coffee lovers, home use, small gift product, and high profit margin. Include the Ramadan offer badge and free delivery tag.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
       },
       {
         "id": "REQ-2",
-        "summary": "Connect the cart drawer/modal to the existing CartContext (useCart hook) so that the item count badge in the Navbar and the cart panel always reflect the same live data from the backend.",
+        "summary": "Add a new product to the backend catalog: 'Electric Coffee / Kehwa Warmer Mug'. Set the normal price to AED 199, Ramadan 2026 offer price to AED 149, category to 'Kitchen Appliances', brands to ['Philips', 'Generic Smart Mug'], description highlighting keeping kehwa/coffee warm, office workers, gift item, and trending product. Include the Ramadan offer badge and free delivery tag.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Update the frontend seed data in useQueries.ts to include both new products — Electric Milk Frother (AED 99 Ramadan / AED 129 normal) and Electric Kehwa Warmer Mug (AED 149 Ramadan / AED 199 normal) — so they appear on the Shop page and HomePage featured listings alongside existing products. Ensure each product card shows the Ramadan offer price, original price with strikethrough, a Ramadan 2026 badge, and the WhatsApp order button.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/hooks/useCart.ts",
-          "frontend/src/components/CartDrawer.tsx"
+          "frontend/src/hooks/useQueries.ts"
         ],
         "matchedFiles": [
-          "frontend/src/hooks/useCart.ts",
-          "frontend/src/components/CartDrawer.tsx"
+          "frontend/src/hooks/useQueries.ts"
         ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add product detail pages for both new products (Electric Milk Frother and Electric Kehwa Warmer Mug) that display the product image, description, pricing (Ramadan offer vs normal), brand options, selling points (coffee lovers, home use, gift item, etc.), and a WhatsApp order button. Use the existing ProductDetailPage layout.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ],
+        "matchedFiles": []
       }
     ]
   },
   "changedFiles": [
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "backend/migration.mo",
     "build-request.json",
+    "caffeine.lock.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/components/CartDrawer.tsx",
-    "frontend/src/components/Navbar.tsx",
-    "frontend/src/hooks/useCart.ts",
+    "frontend/public/assets/generated/kehwa-warmer-mug.dim_600x600.png",
+    "frontend/public/assets/generated/milk-frother.dim_600x600.png",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

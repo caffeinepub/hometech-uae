@@ -1,61 +1,111 @@
 {
   "kind": "build_request",
-  "title": "Fix cart drawer/modal — cannot open cart after adding items",
+  "title": "Add Electric Milk Frother and Kehwa Warmer Mug products to the store",
   "projectName": "HomeTech UAE",
-  "priority": "high",
+  "priority": "normal",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Implement a functional cart drawer or modal that opens when the user clicks the cart icon in the Navbar. The cart must display all items added by the user (name, quantity, price), allow item removal, show a subtotal, and include a checkout or close action.",
-      "target": "frontend",
+      "text": "Add a new product to the backend catalog: 'Electric Coffee Beater / Milk Frother'. Set the normal price to AED 129, Ramadan 2026 offer price to AED 99, category to 'Kitchen Appliances', brands to ['Philips', 'Geepas', 'Braun'], description highlighting coffee lovers, home use, small gift product, and high profit margin. Include the Ramadan offer badge and free delivery tag.",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-6"
+          "msg-latest"
         ],
         "quotes": [
-          "i opened my website add a ac to cart but I can't open the cart"
+          "Electric Coffee Beater / Milk Frother (High Demand 💯)",
+          "AED 129",
+          "Ramadan Offer: AED 99"
         ]
       },
       "acceptanceCriteria": [
-        "Clicking the cart icon/badge in the Navbar opens the cart panel or modal.",
-        "All items previously added to the cart are listed with their name, quantity, and price.",
-        "Each cart item has a remove button that removes it from the cart.",
-        "A subtotal is displayed at the bottom of the cart.",
-        "The cart can be closed and the page content underneath is still accessible.",
-        "Adding an item via the 'Add to Cart' button and then immediately clicking the cart icon shows that item in the cart."
+        "Product appears in the backend product catalog via listProducts query",
+        "Normal price is AED 129 and Ramadan offer price is AED 99",
+        "Brands include Philips, Geepas, and Braun",
+        "Product has a Ramadan 2026 offer badge",
+        "Product is in the Kitchen Appliances category"
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Connect the cart drawer/modal to the existing CartContext (useCart hook) so that the item count badge in the Navbar and the cart panel always reflect the same live data from the backend.",
-      "target": "frontend",
+      "text": "Add a new product to the backend catalog: 'Electric Coffee / Kehwa Warmer Mug'. Set the normal price to AED 199, Ramadan 2026 offer price to AED 149, category to 'Kitchen Appliances', brands to ['Philips', 'Generic Smart Mug'], description highlighting keeping kehwa/coffee warm, office workers, gift item, and trending product. Include the Ramadan offer badge and free delivery tag.",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-6"
+          "msg-latest"
         ],
         "quotes": [
-          "I can't open the cart"
+          "Electric Coffee / Kehwa Warmer Mug (Heated Mug 🔥)",
+          "AED 199",
+          "Ramadan Offer: AED 149"
         ]
       },
       "acceptanceCriteria": [
-        "The cart badge count in the Navbar matches the number of line items shown in the open cart panel.",
-        "Adding an item increments both the badge and the panel contents without a page refresh.",
-        "Cart data is sourced from the CartContext / useCart hook, not a separate local state."
+        "Product appears in the backend product catalog via listProducts query",
+        "Normal price is AED 199 and Ramadan offer price is AED 149",
+        "Brands include Philips and Generic Smart Mug",
+        "Product has a Ramadan 2026 offer badge",
+        "Product is in the Kitchen Appliances category"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Update the frontend seed data in useQueries.ts to include both new products — Electric Milk Frother (AED 99 Ramadan / AED 129 normal) and Electric Kehwa Warmer Mug (AED 149 Ramadan / AED 199 normal) — so they appear on the Shop page and HomePage featured listings alongside existing products. Ensure each product card shows the Ramadan offer price, original price with strikethrough, a Ramadan 2026 badge, and the WhatsApp order button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "With those products put these 2 also on website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Both new products are visible on the Shop page grid",
+        "Both products appear in the featured/discounted section on the HomePage",
+        "Product cards display Ramadan offer price and crossed-out normal price",
+        "Ramadan 2026 offer badge is visible on both product cards",
+        "WhatsApp order button is present on both product cards",
+        "Clicking WhatsApp button opens a pre-filled chat with the product name and price"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add product detail pages for both new products (Electric Milk Frother and Electric Kehwa Warmer Mug) that display the product image, description, pricing (Ramadan offer vs normal), brand options, selling points (coffee lovers, home use, gift item, etc.), and a WhatsApp order button. Use the existing ProductDetailPage layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "Buy Electric Milk Frother Dubai | Ramadan 2026 Offer | Free Delivery",
+          "Keeps kehwa / coffee warm"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to a product detail page for the Milk Frother shows all product info",
+        "Navigating to a product detail page for the Kehwa Warmer Mug shows all product info",
+        "Both pages display the Ramadan offer price prominently",
+        "WhatsApp order button is functional on both detail pages",
+        "Selling points (coffee lovers, home use, office workers, gift item) are listed"
       ]
     }
   ],
   "constraints": [
-    "Do not modify files under frontend/src/hooks/useActor.ts, frontend/src/hooks/useInternetIdentity.ts, frontend/src/main.tsx, or frontend/src/components/ui.",
-    "Reuse the existing CartContext and useCart hook; do not create a parallel cart state.",
-    "Do not change the backend schema or cart endpoints."
+    "All new products must follow the existing product data schema in backend/main.mo",
+    "WhatsApp button behavior must match existing ProductCard and ProductDetailPage implementation",
+    "Do not modify any files listed in frontend.immutablePaths"
   ],
   "nonGoals": [
-    "Implementing a full checkout/payment flow.",
-    "Adding quantity adjustment controls inside the cart (only removal is required).",
-    "Changing any existing page routes or layout structure beyond the cart panel."
+    "Adding a cart or checkout flow — ordering is WhatsApp only",
+    "Creating new page routes beyond existing product detail route",
+    "Changing the overall site design or theme"
   ],
   "imageRequirements": {
-    "required": [],
+    "required": [
+      "Electric milk frother / coffee beater handheld device with frothy milk in a cup, clean product photo on white background (milk-frother.dim_600x600.png)",
+      "Electric heated coffee mug / smart temperature control mug with glowing base, clean product photo on white background (kehwa-warmer-mug.dim_600x600.png)"
+    ],
     "edits": []
   }
 }

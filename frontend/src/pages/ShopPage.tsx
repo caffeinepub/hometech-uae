@@ -8,7 +8,8 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import ProductCard from '../components/ProductCard';
-import { useListProducts } from '../hooks/useQueries';
+import { useListProducts, useSeedProducts } from '../hooks/useQueries';
+import { useActor } from '../hooks/useActor';
 
 const CATEGORIES = [
   'Kitchen Appliances',
@@ -17,11 +18,14 @@ const CATEGORIES = [
   'Small Home Appliances',
 ];
 
-const BRANDS = ['Samsung', 'LG', 'Bosch', 'Dyson', 'Karcher', 'iRobot', 'Daikin', 'Midea', 'Philips', 'Nespresso', 'Braun'];
+const BRANDS = ['Philips'];
 
 export default function ShopPage() {
   const search = useSearch({ strict: false }) as { category?: string };
   const navigate = useNavigate();
+  const { actor } = useActor();
+  const seedMutation = useSeedProducts();
+  const hasSeeded = useRef(false);
 
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     search.category ? [search.category] : []
@@ -33,6 +37,14 @@ export default function ShopPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [catExpanded, setCatExpanded] = useState(true);
   const [brandExpanded, setBrandExpanded] = useState(true);
+
+  // Always re-seed on mount to ensure Version 8 products are loaded fresh
+  useEffect(() => {
+    if (actor && !hasSeeded.current && !seedMutation.isPending) {
+      hasSeeded.current = true;
+      seedMutation.mutate();
+    }
+  }, [actor]);
 
   // Update selected categories when URL search param changes
   useEffect(() => {
@@ -189,7 +201,9 @@ export default function ShopPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-3xl font-bold text-white mb-1">Shop</h1>
           <p className="text-white/60 text-sm">
-            {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} found
+            {seedMutation.isPending
+              ? 'Loading products...'
+              : `${filteredProducts.length} product${filteredProducts.length !== 1 ? 's' : ''} found`}
           </p>
         </div>
       </div>
@@ -284,9 +298,9 @@ export default function ShopPage() {
               </div>
             )}
 
-            {isLoading ? (
+            {isLoading || seedMutation.isPending ? (
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                {[...Array(8)].map((_, i) => (
+                {[...Array(5)].map((_, i) => (
                   <div key={i} className="space-y-3">
                     <Skeleton className="aspect-square rounded-lg" />
                     <Skeleton className="h-4 w-3/4" />

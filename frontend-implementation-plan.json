@@ -1,55 +1,42 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Fix cart drawer/modal — cannot open cart after adding items",
+  "title": "Add Electric Milk Frother and Kehwa Warmer Mug products to HomeTech UAE store",
   "requirements": [
     {
-      "id": "REQ-1",
-      "summary": "Implement a functional cart drawer or modal that opens when the user clicks the cart icon in the Navbar, displays all cart items with name, quantity, and price, allows item removal, shows a subtotal, and includes close action",
+      "id": "REQ-3",
+      "summary": "Update frontend seed data to include both new products (Electric Milk Frother and Electric Kehwa Warmer Mug) with Ramadan 2026 offer pricing, badges, and WhatsApp ordering capability",
       "acceptanceCriteria": [
-        "Clicking the cart icon/badge in the Navbar opens the cart panel or modal.",
-        "All items previously added to the cart are listed with their name, quantity, and price.",
-        "Each cart item has a remove button that removes it from the cart.",
-        "A subtotal is displayed at the bottom of the cart.",
-        "The cart can be closed and the page content underneath is still accessible.",
-        "Adding an item via the 'Add to Cart' button and then immediately clicking the cart icon shows that item in the cart."
+        "Both new products are visible on the Shop page grid",
+        "Both products appear in the featured/discounted section on the HomePage",
+        "Product cards display Ramadan offer price and crossed-out normal price",
+        "Ramadan 2026 offer badge is visible on both product cards",
+        "WhatsApp order button is present on both product cards",
+        "Clicking WhatsApp button opens a pre-filled chat with the product name and price"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/CartDrawer.tsx",
-          "operation": "create",
-          "description": "Create a CartDrawer component that renders a slide-in drawer panel displaying cart items fetched via useCart and backend getCart/getProduct methods. Include item name, quantity, price display, a remove button for each item, subtotal calculation, and a close button. Use shadcn/ui Sheet component for the drawer UI with dark theme styling matching the site's UAE-inspired palette."
-        },
-        {
-          "path": "frontend/src/hooks/useCart.ts",
+          "path": "frontend/src/hooks/useQueries.ts",
           "operation": "modify",
-          "description": "Extend the CartContext to include a removeFromCart mutation that calls a backend capability to remove items by productId, and add a query to fetch full cart item details (merging CartItem data with Product data from getProduct calls). Ensure the cart item count and cart details stay synchronized and trigger refetches after mutations."
-        },
-        {
-          "path": "frontend/src/components/Navbar.tsx",
-          "operation": "modify",
-          "description": "Add state to control CartDrawer open/close and wire the cart icon/badge click handler to open the CartDrawer. Import and render the CartDrawer component with its open state and onClose callback. Ensure the cart badge continues to display the live item count from useCart."
+          "description": "Add two new Product objects to the hardcodedProducts array in useSeedProducts hook: (1) Electric Coffee Beater / Milk Frother with id 11n, name 'Electric Coffee Beater / Milk Frother', category 'Kitchen Appliances', brand 'Philips', price 99, originalPrice 129, discount 23, offerBadge 'Ramadan 2026 Offer', subBadges ['Free Delivery'], description highlighting coffee lovers/home use/small gift/high profit margin, imageUrl 'frontend/public/assets/generated/milk-frother.dim_600x600.png', specifications listing brands Philips/Geepas/Braun, modelNumber 'MF-2026', inStock true; (2) Electric Coffee / Kehwa Warmer Mug with id 12n, name 'Electric Coffee / Kehwa Warmer Mug', category 'Kitchen Appliances', brand 'Philips', price 149, originalPrice 199, discount 25, offerBadge 'Ramadan 2026 Offer', subBadges ['Free Delivery'], description highlighting keeping kehwa/coffee warm/office workers/gift item/trending, imageUrl 'frontend/public/assets/generated/kehwa-warmer-mug.dim_600x600.png', specifications listing brands Philips/Generic Smart Mug, modelNumber 'KW-2026', inStock true. Both products should follow the exact same data structure as existing hardcodedProducts entries."
         }
       ]
     },
     {
-      "id": "REQ-2",
-      "summary": "Connect the cart drawer/modal to the existing CartContext (useCart hook) so that the item count badge in the Navbar and the cart panel always reflect the same live data from the backend",
+      "id": "REQ-4",
+      "summary": "Ensure product detail pages for both new products display full product information including image, description, pricing (Ramadan offer vs normal), brand options, selling points, and WhatsApp order button using existing ProductDetailPage layout",
       "acceptanceCriteria": [
-        "The cart badge count in the Navbar matches the number of line items shown in the open cart panel.",
-        "Adding an item increments both the badge and the panel contents without a page refresh.",
-        "Cart data is sourced from the CartContext / useCart hook, not a separate local state."
+        "Navigating to a product detail page for the Milk Frother shows all product info",
+        "Navigating to a product detail page for the Kehwa Warmer Mug shows all product info",
+        "Both pages display the Ramadan offer price prominently",
+        "WhatsApp order button is functional on both detail pages",
+        "Selling points (coffee lovers, home use, office workers, gift item) are listed"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/hooks/useCart.ts",
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
           "operation": "modify",
-          "description": "Ensure the CartContext provides a single source of truth for both cart item count and full cart details. Add a useCartDetails query hook that fetches the cart items array from backend getCart and enriches each CartItem with full Product details via getProduct. Invalidate this query whenever addToCart or removeFromCart mutations succeed so the badge and drawer stay synchronized."
-        },
-        {
-          "path": "frontend/src/components/CartDrawer.tsx",
-          "operation": "modify",
-          "description": "Consume the useCartDetails hook from CartContext to display cart items in the drawer. Ensure the drawer re-renders automatically when cart data changes. Display the same item count that the Navbar badge shows by using the cartItemCount from useCart."
+          "description": "Verify that the existing ProductDetailPage correctly displays the new products' generated images from frontend/public/assets/generated/milk-frother.dim_600x600.png and frontend/public/assets/generated/kehwa-warmer-mug.dim_600x600.png. Ensure the page renders offerBadge ('Ramadan 2026 Offer'), originalPrice with strikethrough, current price (99 AED for milk frother, 149 AED for kehwa mug), subBadges array (Free Delivery), specifications text (brand options), and that the WhatsApp order button passes the correct product name and Ramadan offer price. No structural changes should be needed if the existing layout already handles these Product fields; this operation verifies compatibility with the new product data."
         }
       ]
     }
