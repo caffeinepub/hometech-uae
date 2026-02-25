@@ -1,0 +1,61 @@
+{
+  "kind": "build_request",
+  "title": "Fix cart drawer/modal — cannot open cart after adding items",
+  "projectName": "HomeTech UAE",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a functional cart drawer or modal that opens when the user clicks the cart icon in the Navbar. The cart must display all items added by the user (name, quantity, price), allow item removal, show a subtotal, and include a checkout or close action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "i opened my website add a ac to cart but I can't open the cart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking the cart icon/badge in the Navbar opens the cart panel or modal.",
+        "All items previously added to the cart are listed with their name, quantity, and price.",
+        "Each cart item has a remove button that removes it from the cart.",
+        "A subtotal is displayed at the bottom of the cart.",
+        "The cart can be closed and the page content underneath is still accessible.",
+        "Adding an item via the 'Add to Cart' button and then immediately clicking the cart icon shows that item in the cart."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Connect the cart drawer/modal to the existing CartContext (useCart hook) so that the item count badge in the Navbar and the cart panel always reflect the same live data from the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "I can't open the cart"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The cart badge count in the Navbar matches the number of line items shown in the open cart panel.",
+        "Adding an item increments both the badge and the panel contents without a page refresh.",
+        "Cart data is sourced from the CartContext / useCart hook, not a separate local state."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useActor.ts, frontend/src/hooks/useInternetIdentity.ts, frontend/src/main.tsx, or frontend/src/components/ui.",
+    "Reuse the existing CartContext and useCart hook; do not create a parallel cart state.",
+    "Do not change the backend schema or cart endpoints."
+  ],
+  "nonGoals": [
+    "Implementing a full checkout/payment flow.",
+    "Adding quantity adjustment controls inside the cart (only removal is required).",
+    "Changing any existing page routes or layout structure beyond the cart panel."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
